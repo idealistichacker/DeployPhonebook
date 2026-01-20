@@ -61,21 +61,29 @@ const App = () => {
         setPrompt(`Added ${newName}`)
         setTimeout(() => {
           setPrompt(null)
-        }, 3000)
+        }, 4000)
       }
     }
     else {
       personService
         .create(personObject)
         .then(returnedPerson => {
+          console.log(`%c [DEBUG] returnedPerson is ${JSON.stringify(returnedPerson)}`, 'background: #222; color: #bada55');
           setPersons(persons.concat(returnedPerson))
           setNewName('')
           setNewNumber('')
+          setPrompt(`Added ${newName}`)
+          setTimeout(() => {
+            setPrompt(null)
+          }, 4000)
         })
-      setPrompt(`Added ${newName}`)
-      setTimeout(() => {
-        setPrompt(null)
-      }, 3000)
+        .catch(error => {
+          console.log(error.response.data)
+          setPrompt(`Error: ${error.response.data.error}`)
+          setTimeout(() => {
+            setPrompt(null)
+          }, 4000)
+        })
     }
   }
 
